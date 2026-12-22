@@ -1,4 +1,4 @@
-# AI Chat — Multi-Agent Chat App
+# Multi-Agent Chat App
 
 A full-stack multi-agent AI chat application. Messages are routed by a LangGraph
 supervisor to one of five specialized agents, with real-time SSE token streaming,
@@ -6,15 +6,7 @@ RAG over uploaded documents, and a React UI.
 
 ## Architecture
 
-```
-frontend (React + Vite, :5173)
-        │  /api/* (dev proxy)
-        ▼
-gateway (Express, :8000) ── JWT cookie auth, proxies to services
-        ├── /api/auth  → auth service  (:8001) — register/login, MongoDB
-        ├── /api/chat  → chat service  (:8002) — conversations/messages, MongoDB + Redis cache
-        └── /api/agent → agent service (:8003) — LangGraph multi-agent + RAG
-```
+![System Diagram](./diagram.png)
 
 **Agents** (all LLM calls via Groq): a fast `llama-3.1-8b-instant` supervisor
 classifies each message and dispatches to:
